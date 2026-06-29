@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Portfolio — Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Import map: the ONLY place the hub references each project. Each maps a
+       module specifier to that project's independently-built ESM bundle. The
+       projects live in their own repos; swap these URLs (e.g. to deployed
+       bundles) without changing or rebuilding the hub. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "@portfolio/country-explorer": "http://localhost:4201/main.js",
+        "@portfolio/social": "http://localhost:4202/main.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="hub-header">
+    <a href="/" data-spa-link class="hub-brand">Portfolio</a>
+    <nav class="hub-nav">
+      <a href="/" data-spa-link>Home</a>
+    </nav>
+  </header>
+  <main class="hub-main">
+    <!-- single-spa mounts the active application into its matching container. -->
+    <div id="single-spa-application:@portfolio/landing" class="mfe-slot"></div>
+    <div id="single-spa-application:@portfolio/country-explorer" class="mfe-slot"></div>
+    <div id="single-spa-application:@portfolio/social" class="mfe-slot"></div>
+  </main>
+  <script type="module" src="/src/root-config.ts"></script>
+</body>
+</html>
