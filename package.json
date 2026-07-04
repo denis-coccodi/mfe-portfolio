@@ -5,7 +5,8 @@
   "type": "module",
   "description": "single-spa root-config that composes independently-deployed micro frontends into a portfolio showcase.",
   "scripts": {
-    "dev": "vite",
+    "start": "vite",
+    "start:all": "node scripts/start-all.mjs",
     "build": "vite build",
     "preview": "vite preview --port 4200"
   },

@@ -33,8 +33,8 @@ npx nx serve-single-spa country-explorer     # http://localhost:4201/main.js
 npx nx serve-single-spa conduit               # http://localhost:4202/main.js
 
 # In this repo
-npm install
-npm run dev                                   # http://localhost:4200
+npm install                               # http://localhost:4200
+npm run start:all                                 # http://localhost:4200
 ```
 
 Open http://localhost:4200 and click into a project.
