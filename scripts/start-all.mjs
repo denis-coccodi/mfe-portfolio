@@ -41,6 +41,7 @@ async function main() {
     runCommand('host', 'npm run start -- --host 0.0.0.0 --port 4200 --strictPort'),
     runCommand('country-explorer', 'npm --prefix ../code-assignment--country-explorer run serve:single-spa -- --host 0.0.0.0 --port 4201'),
     runCommand('social', 'npm --prefix ../nx-angular-social run serve:single-spa -- --host 0.0.0.0 --port 4202'),
+    runCommand('conduit-backend', 'npm --prefix ../typescript-firestore-terraform-realworld-backend run start'),
   ];
 
   let shuttingDown = false;
@@ -61,7 +62,7 @@ async function main() {
   process.on('SIGTERM', shutdown);
 
   children.forEach((child, index) => {
-    const labels = ['host', 'country-explorer', 'social'];
+    const labels = ['host', 'country-explorer', 'social', 'conduit-backend'];
     child.on('exit', (code, signal) => {
       if (shuttingDown) {
         return;
